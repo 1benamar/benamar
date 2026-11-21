@@ -47,7 +47,9 @@ export function textos() {
     desc: 'Posicionament a Google a Barcelona: SEO tècnic, contingut i posicionament local per aparèixer als cercadors sense pagar per clic. Informe cada mes.',
     h1: 'Posicionament a Google a Barcelona',
   });
-  j.landing.es.title = 'Diseño de landing pages en Barcelona — BENAMAR';
+  // Fuera la pregunta «¿Puedo actualizar los contenidos yo mismo?» (diseño web, cuarta), en todos los idiomas (21-11-2026)
+  for (const l of Object.keys(j.web)) j.web[l].faq.items = j.web[l].faq.items.filter((_, i) => i !== 3);
+  j.landing.es.title ='Diseño de landing pages en Barcelona — BENAMAR';
   j.landing.ca.title = 'Disseny de landing pages a Barcelona — BENAMAR';
   return j;
 }
