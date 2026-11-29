@@ -182,7 +182,8 @@ for (const lang of ['es', 'en', 'fr']) {
 }
 const shellSrc = read('index.html');
 function shell(lang, title, desc, url, alts, ld) {
-  let h = translate(shellSrc, lang);
+  // Los enlaces a secciones de la portada (#servicios…) llevan a la portada, no a la propia página
+  let h = translate(shellSrc, lang).replace(/href="#(top|servicios|mundos|metodo|equipo|opiniones|contacto)"/g, 'href="./#$1"');
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`).replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(desc))
     .replace(/  <link rel="preload" as="image"[^\n]*\n/g, '')
     .replace(/  <script type="application\/ld\+json">[\s\S]*?<\/script>\n/, () => `  <script type="application/ld+json">\n  ${JSON.stringify(ld)}\n  </script>\n`)
