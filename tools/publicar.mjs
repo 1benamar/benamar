@@ -203,7 +203,15 @@ for (const lang of ['es', 'en', 'fr']) {
   for (const a of ART[lang]) {
     const url = SITE + a.url;
     // Títulos orientados a cómo pregunta la gente en Google (Search Console, 17-11-2026)
-    const TIT = { 'cuanto-tarda-el-seo-en-dar-resultados.html': 'Cuánto tarda en posicionarse una web en Google' };
+    const TIT = {
+      'cuanto-tarda-el-seo-en-dar-resultados.html': 'Cuánto tarda en posicionarse una web en Google',
+      'combien-de-temps-pour-le-referencement.html': 'Combien de temps faut-il pour être bien référencé ?',
+      'landing-page-or-company-website.html': 'Landing page or company website: which do you need?',
+      'landing-page-ou-site-corporatif.html': 'Landing page ou site corporatif : lequel choisir ?',
+      'ce-que-doit-avoir-le-site-dune-entreprise.html': 'Ce que doit avoir un site d’entreprise pour vendre',
+    };
+    // Descripciones de más de 160 caracteres: se cortan en la última frase o coma que quepa
+    if (a.desc.length > 160) { const c = a.desc.slice(0, 158); a.desc = c.slice(0, Math.max(c.lastIndexOf('. ') + 1, c.lastIndexOf(', '))).replace(/,$/, '.'); }
     if (TIT[a.file]) a.title = TIT[a.file];
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.h1, description: a.desc, image: SITE + a.img, datePublished: a.date[0], inLanguage: lang, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'BENAMAR', url: SITE + '/' }, publisher: { '@id': SITE + '/#organization' } };
     const { head, foot } = shell(lang, (a.title + ' · BENAMAR').length > 60 ? a.title : a.title + ' · BENAMAR', a.desc, url, a.alt, ld);
@@ -252,7 +260,8 @@ ${otros}
   const old = fs.readFileSync(path.join(VIEJOS, ART_DIR[lang], 'index.html'), 'utf8');
   const alt = Object.fromEntries([...old.matchAll(/hreflang="([a-z-]+)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const t = txt(old.match(/<title>([^<]*)/)[1]).replace(/ — BENAMAR$/, '');
-  const d = old.match(/name="description" content="([^"]*)"/)[1];
+  let d = old.match(/name="description" content="([^"]*)"/)[1];
+  if (d.length > 160) { const c = d.slice(0, 158); d = c.slice(0, Math.max(c.lastIndexOf('. ') + 1, c.lastIndexOf(', '))).replace(/,$/, '.'); }
   const h1 = txt(old.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
   const deck = txt(old.match(/<p class="section-deck"[^>]*>([\s\S]*?)<\/p>/)[1]);
   const url = SITE + ART_DIR[lang];

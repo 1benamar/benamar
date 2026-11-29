@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const FAQ = JSON.parse(fs.readFileSync(new URL('./paises-faq.json', import.meta.url), 'utf8')).es;
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_URL = 'https://benamar.es/';
 const src = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
@@ -97,7 +98,8 @@ for (const p of PAISES) {
           <span class="other__go" aria-hidden="true">→</span>
         </a>\n`).join('');
 
-  const cards = SERVICIOS.map((s, i) => `        <a class="svc-card" href="./#servicios" data-reveal style="--d: ${i}">
+  const SRV_FILES = ['diseno-web-barcelona.html', 'landing-pages-barcelona.html', 'gestion-redes-sociales-barcelona.html', 'posicionamiento-seo-barcelona.html'];
+  const cards = SERVICIOS.map((s, i) => `        <a class="svc-card" href="${SRV_FILES[i]}" data-reveal style="--d: ${i}">
           ${s.ico}
           <h3 data-i18n="${s.hk}">${s.h}</h3>
           <p data-i18n="${s.pk}">${s.p}</p>
@@ -153,6 +155,15 @@ ${galHtml(p)}      </div>
       </div>
       <div class="wrap svc-strip__grid">
 ${cards}      </div>
+    </section>
+
+    <section class="srv-sec pais-faq" aria-labelledby="pf-title">
+      <div class="wrap srv-faq__grid">
+        <div class="srv-head srv-head--izq"><h2 id="pf-title" data-i18n="pf_h">Preguntas frecuentes</h2></div>
+        <div class="srv-faq">
+${[['pf_' + p.code + '_q', 'pf_' + p.code + '_a'], ['pf_q2', 'pf_a2'], ['pf_q3', 'pf_a3'], ['pf_q4', 'pf_a4']].map(([q, a]) => `          <details><summary data-i18n="${q}">${FAQ[q]}</summary><p data-i18n="${a}">${FAQ[a]}</p></details>`).join('\n')}
+        </div>
+      </div>
     </section>
 
     <nav class="others" aria-labelledby="others-title">
