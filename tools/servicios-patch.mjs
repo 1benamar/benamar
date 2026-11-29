@@ -51,6 +51,9 @@ export function textos() {
   for (const l of Object.keys(j.web)) j.web[l].faq.items = j.web[l].faq.items.filter((_, i) => i !== 3);
   j.landing.es.title ='Diseño de landing pages en Barcelona — BENAMAR';
   j.landing.ca.title = 'Disseny de landing pages a Barcelona — BENAMAR';
+  // Posicionamiento más completo (29-11-2026): párrafo de SEO local y dos preguntas más, en los cinco idiomas
+  const EX = JSON.parse(fs.readFileSync(path.join(DIR, 'seo-extra.json'), 'utf8'));
+  for (const l of Object.keys(EX.about)) { j.seo[l].about.push(EX.about[l]); j.seo[l].faq.items.unshift(...EX.faq[l]); }
   return j;
 }
 

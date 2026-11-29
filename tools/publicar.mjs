@@ -161,11 +161,14 @@ const AUI = {
 };
 const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const ART = { es: [], en: [], fr: [] };
+const EXTRA = JSON.parse(fs.readFileSync(path.join(RAIZ, 'tools/seo-extra.json'), 'utf8'));
 for (const lang of ['es', 'en', 'fr']) {
   const dir = path.join(VIEJOS, ART_DIR[lang]);
   for (const f of fs.readdirSync(dir).filter((x) => x !== 'index.html')) {
     let s = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
     for (const [a, b] of PARCHE[lang]) s = s.split(a).join(b);
+    // Respuesta directa al principio del artículo de cuánto tarda el SEO (fragmento destacado de Google)
+    if (/cuanto-tarda-el-seo|how-long-does-seo|combien-de-temps-pour-le-ref/.test(f)) s = s.replace(/(<div class="post-body"[^>]*>)/, (m) => m + '\n' + EXTRA.respuesta[lang]);
     const alt = Object.fromEntries([...s.matchAll(/hreflang="([a-z-]+)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]));
     const esSlug = alt.es.split('/').pop().replace('.html', '');
     const body = eachElement(s, /<(div) class="post-body"[^>]*>/g, ({ inner }) => `@@BODY@@${inner}@@BODY@@`).split('@@BODY@@')[1];
