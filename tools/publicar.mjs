@@ -161,6 +161,7 @@ const AUI = {
 };
 const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const ART = { es: [], en: [], fr: [] };
+const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'tools/articulos-fotos.json'), 'utf8'));
 const EXTRA = JSON.parse(fs.readFileSync(path.join(RAIZ, 'tools/seo-extra.json'), 'utf8'));
 for (const lang of ['es', 'en', 'fr']) {
   const dir = path.join(VIEJOS, ART_DIR[lang]);
@@ -181,6 +182,9 @@ for (const lang of ['es', 'en', 'fr']) {
       mins: txt((s.match(/<p class="post-meta">[\s\S]*?<\/time>[\s\S]*?<\/span>([^<]*)<\/p>/) || [])[1] || ''),
       img: getAttr(img, 'src'), imgAlt: getAttr(img, 'alt'), w: getAttr(img, 'width'), h: getAttr(img, 'height'), body: body.trim(),
     });
+    // Fotos nuevas en alta resolución (tools/articulos-fotos.json): 1600 px en el artículo y 800 px en las tarjetas
+    const FOTO = FOTOS[esSlug];
+    if (FOTO) Object.assign(ART[lang][ART[lang].length - 1], { img: `/assets/img/${FOTO.img}-1600.webp`, card: `/assets/img/${FOTO.img}-800.webp`, srcset: `/assets/img/${FOTO.img}-800.webp 800w, /assets/img/${FOTO.img}-1600.webp 1600w`, imgAlt: FOTO.alt[lang], w: '1600', h: '1000', credito: FOTO });
   }
 }
 const shellSrc = read('index.html');
@@ -198,7 +202,7 @@ function shell(lang, title, desc, url, alts, ld) {
   return { head, foot };
 }
 const card = (a, u) => `          <a class="art-card" href="${a.url.slice(1)}">
-            <img src="${a.img}" alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async">
+            <img src="${a.card || a.img}" alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async">
             <span class="art-card__t"><span class="art-card__cat">[${esc(a.cat)}]</span><span class="art-card__h">${esc(a.h1)}</span><span class="art-card__p">${esc(a.lead)}</span><span class="art-card__go">${u.leer} →</span></span>
           </a>`;
 const ARTSITE = [];
@@ -233,7 +237,7 @@ for (const lang of ['es', 'en', 'fr']) {
           <p class="legal__lead">${esc(a.lead)}</p>
           <p class="art__meta"><time datetime="${a.date[0]}">${esc(a.date[1])}</time> · ${esc(a.mins)}</p>
         </header>
-        <figure class="art__fig"><img src="${a.img}" alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" fetchpriority="high" decoding="async"></figure>
+        <figure class="art__fig"><img src="${a.img}"${a.srcset ? ` srcset="${a.srcset}" sizes="(min-width: 1360px) 1240px, 94vw"` : ''} alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" fetchpriority="high" decoding="async">${a.credito ? `<figcaption class="art__cred">${{ es: 'Foto', en: 'Photo', fr: 'Photo' }[lang]}: <a href="${a.credito.foto}" target="_blank" rel="noopener">${esc(a.credito.autor)}</a> / Unsplash</figcaption>` : ''}</figure>
         <div class="art__body">
 ${a.body}
         </div>
@@ -304,3 +308,15 @@ for (const alts of [...SITEMAP, ...ARTSITE]) {
 }
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 console.log('dist listo:', urls.length, 'URL en el sitemap');
+
+// Vista previa local: los artículos también en la carpeta del proyecto (no se suben a GitHub, ver .gitignore),
+// con las fotos que usan, para que sus enlaces funcionen al revisar la web en local
+for (const d of ['articulos', 'en/articles', 'fr/articles']) {
+  fs.rmSync(path.join(RAIZ, d), { recursive: true, force: true });
+  fs.cpSync(path.join(DIST, d), path.join(RAIZ, d), { recursive: true });
+}
+const VIEJA = path.join(RAIZ, '../../benamar-marketing-agency/assets/img');
+for (const f of ['proceso-trabajo.jpg', 'redes-instagram.jpg', 'seo-google.jpg', 'web-corporativa.jpg']) {
+  const o = path.join(VIEJA, f), d = path.join(RAIZ, 'assets/img', f);
+  if (fs.existsSync(o) && !fs.existsSync(d)) fs.copyFileSync(o, d);
+}
