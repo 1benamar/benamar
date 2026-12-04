@@ -8,6 +8,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { agentes } from './agentes.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(RAIZ, 'dist');
@@ -307,6 +308,7 @@ for (const alts of [...SITEMAP, ...ARTSITE]) {
   }
 }
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+agentes(DIST);
 console.log('dist listo:', urls.length, 'URL en el sitemap');
 
 // Vista previa local: los artículos también en la carpeta del proyecto (no se suben a GitHub, ver .gitignore),
