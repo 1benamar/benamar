@@ -187,7 +187,7 @@ for (const lang of ['es', 'en', 'fr']) {
     });
     // Fotos nuevas en alta resolución (tools/articulos-fotos.json): 1600 px en el artículo y 800 px en las tarjetas
     const FOTO = FOTOS[esSlug];
-    if (FOTO) Object.assign(ART[lang][ART[lang].length - 1], { img: `/assets/img/${FOTO.img}-1600.webp`, card: `/assets/img/${FOTO.img}-800.webp`, srcset: `/assets/img/${FOTO.img}-800.webp 800w, /assets/img/${FOTO.img}-1600.webp 1600w`, imgAlt: FOTO.alt[lang], w: '1600', h: '1000', credito: FOTO });
+    if (FOTO) Object.assign(ART[lang][ART[lang].length - 1], { img: `/assets/img/${FOTO.img}-1600.webp`, card: `/assets/img/${FOTO.img}-800.webp`, srcset: `/assets/img/${FOTO.img}-800.webp 800w, /assets/img/${FOTO.img}-1200.webp 1200w, /assets/img/${FOTO.img}-1600.webp 1600w`, imgAlt: FOTO.alt[lang], w: '1600', h: '1000', credito: FOTO });
   }
 }
 const shellSrc = read('index.html');
@@ -204,8 +204,9 @@ function shell(lang, title, desc, url, alts, ld) {
   const foot = h.slice(h.indexOf('  </main>')).replace(/<p class="ftr__credits">.*<\/p>\n?/, '');
   return { head, foot };
 }
-const card = (a, u) => `          <a class="art-card" href="${a.url.slice(1)}">
-            <img src="${a.card || a.img}" alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async">
+// La primera tarjeta del índice va a todo el ancho y es lo primero que se ve: se carga ya y con su srcset.
+const card = (a, u, destacada = false) => `          <a class="art-card" href="${a.url.slice(1)}">
+            <img src="${a.card || a.img}"${destacada && a.srcset ? ` srcset="${a.srcset}" sizes="(min-width: 1360px) 1240px, 94vw" fetchpriority="high"` : ' loading="lazy"'} alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" decoding="async">
             <span class="art-card__t"><span class="art-card__cat">[${esc(a.cat)}]</span><span class="art-card__h">${esc(a.h1)}</span><span class="art-card__p">${esc(a.lead)}</span><span class="art-card__go">${u.leer}</span></span>
           </a>`;
 // Cuerpo del artículo con estructura: introducción, índice «En este artículo» y cada sección (h2 y lo que sigue)
@@ -256,6 +257,11 @@ for (const lang of ['es', 'en', 'fr']) {
     // Descripciones de más de 160 caracteres: se cortan en la última frase o coma que quepa
     if (a.desc.length > 160) { const c = a.desc.slice(0, 158); a.desc = c.slice(0, Math.max(c.lastIndexOf('. ') + 1, c.lastIndexOf(', '))).replace(/,$/, '.'); }
     if (TIT[a.file]) a.title = TIT[a.file];
+    // Descripciones que el recorte de arriba dejaba a medias (6-12-2026)
+    const DESC = {
+      'landing-page-ou-site-corporatif.html': 'Ce qui distingue une landing page d’un site corporatif, quand choisir l’un ou l’autre et pourquoi ne pas envoyer le trafic d’une campagne vers l’accueil.',
+    };
+    if (DESC[a.file]) a.desc = DESC[a.file];
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.h1, description: a.desc, image: SITE + a.img, datePublished: a.date[0], inLanguage: lang, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'BENAMAR', url: SITE + '/' }, publisher: { '@id': SITE + '/#organization' } };
     const { head, foot } = shell(lang, (a.title + ' · BENAMAR').length > 60 ? a.title : a.title + ' · BENAMAR', a.desc, url, a.alt, ld);
     const srvName = (D[lang] || {})[`ts_${{ 'diseno-web-barcelona.html': 'web', 'landing-pages-barcelona.html': 'landing', 'gestion-redes-sociales-barcelona.html': 'redes', 'posicionamiento-seo-barcelona.html': 'seo' }[a.srv]}`];
@@ -294,7 +300,9 @@ ${otros}
     </section>
 
 `;
-    let h = rebase(head + main + foot, '/', ART_DIR[lang], lang);
+    // La foto de cabecera se pide a la vez que el CSS, sin esperar a leer el HTML entero
+    const pre = a.srcset ? `  <link rel="preload" as="image" imagesrcset="${a.srcset}" imagesizes="(min-width: 1360px) 1240px, 94vw" fetchpriority="high">\n  <link rel="stylesheet"` : '  <link rel="stylesheet"';
+    let h = rebase(head.replace('  <link rel="stylesheet"', pre) + main + foot, '/', ART_DIR[lang], lang);
     h = switcher(h, lang, (x) => (a.alt[x] ? a.alt[x].replace(SITE, '') : DIR[x]));
     write(a.url, h);
     ARTSITE.push(a.alt);
@@ -305,7 +313,8 @@ ${otros}
   const t = txt(old.match(/<title>([^<]*)/)[1]).replace(/ — BENAMAR$/, '');
   let d = old.match(/name="description" content="([^"]*)"/)[1];
   if (d.length > 160) { const c = d.slice(0, 158); d = c.slice(0, Math.max(c.lastIndexOf('. ') + 1, c.lastIndexOf(', '))).replace(/,$/, '.'); }
-  const h1 = txt(old.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
+  if (lang === 'fr') d = 'Articles de BENAMAR sur les sites web, les landing pages, les réseaux sociaux et le référencement, écrits pour les entreprises qui veulent bien décider.';
+  const h1 =txt(old.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
   const deck = txt(old.match(/<p class="section-deck"[^>]*>([\s\S]*?)<\/p>/)[1]);
   const url = SITE + ART_DIR[lang];
   const { head, foot } = shell(lang, t + ' · BENAMAR', d, url, alt, { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t, url, inLanguage: lang });
@@ -319,7 +328,7 @@ ${otros}
           <p class="legal__lead">${esc(deck)}</p>
         </header>
         <div class="art-grid art-grid--idx">
-${ART[lang].map((a) => card(a, u)).join('\n')}
+${ART[lang].map((a, i) => card(a, u, i === 0)).join('\n')}
         </div>
       </div>
     </section>
@@ -362,3 +371,13 @@ paisesPortatil(DIST);
 paisesPortatil(RAIZ, true);
 lineasPortatil(DIST);
 lineasPortatil(RAIZ, true);
+
+// La letra a mano solo sale en la portada y en las páginas de país: en el resto no se precarga
+// para no quitarle ancho de banda a lo que sí se ve al abrir la página.
+const todasHtml = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? todasHtml(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+for (const f of todasHtml(DIST)) {
+  const t = fs.readFileSync(f, 'utf8');
+  if (t.includes('class="hand')) continue;
+  const n = t.replace(/\s*<link rel="preload" href="[^"]*mano-latin\.woff2"[^>]*>/, '');
+  if (n !== t) fs.writeFileSync(f, n);
+}

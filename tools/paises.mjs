@@ -48,7 +48,7 @@ const PAISES = [
     autor: 'Paul Macallan', perfil: 'https://unsplash.com/@pemacallan', foto: 'https://unsplash.com/es/fotos/minarete-de-la-mezquita-koutoubia-en-marrakech-CFKksjYRSQ8' },
   { file: 'rumania.html', code: 'ro', name: 'Rumanía', local: '<span lang="ro">România</span>', localSame: 'ro',
     title: 'Marketing digital en Rumanía · BENAMAR',
-    desc: 'BENAMAR en Rumanía: diseño web, landing pages, redes sociales y posicionamiento en Google para negocios de Rumanía.',
+    desc: 'BENAMAR en Rumanía: diseño web, landing pages, redes sociales y posicionamiento en Google, con un equipo que habla rumano y un precio cerrado.',
     lead: 'También trabajamos con negocios en Rumanía. Cuéntenos su proyecto y le proponemos cómo empezar.',
     facts: [svc, contact],
     city: 'Bucarest', img: 'ciudad-bucarest', pos: '50% 45%',
