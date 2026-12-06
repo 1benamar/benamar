@@ -20,7 +20,7 @@ const AEPD = '<a href="https://www.aepd.es/" target="_blank" rel="noopener">aepd
 const DOCS = {
   aviso: {
     file: 'aviso-legal.html', key: 'aviso',
-    es: { tag: 'Legal', h: 'Aviso legal', title: 'Aviso legal · BENAMAR', desc: 'Aviso legal de BENAMAR, agencia de marketing digital con base en Barcelona.',
+    es: { tag: 'Legal', h: 'Aviso legal', title: 'Aviso legal · BENAMAR', desc: 'Aviso legal de BENAMAR, agencia de marketing digital con base en Barcelona: datos del titular, condiciones de uso de la web y responsabilidades.',
       lead: 'En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).',
       ficha: 'Datos identificativos', datos: [['Titular', 'BENAMAR'], ['NIF/CIF', '*********'], ['Domicilio', 'Barcelona, España'], ['Email', MAIL], ['Teléfono', TEL]],
       sec: [
@@ -30,7 +30,7 @@ const DOCS = {
         ['Responsabilidad', 'BENAMAR no se hace responsable de los daños que pudieran derivarse de interferencias, interrupciones, virus informáticos o desconexiones en el funcionamiento de la Web, ni de los derivados del mal uso que terceros hagan de ella. Tampoco responde del contenido de las webs externas a las que se enlace.'],
         ['Legislación aplicable', 'Estas condiciones se rigen por la legislación española. Para cualquier controversia derivada del acceso o uso de la Web, las partes se someten a los juzgados y tribunales que correspondan según la normativa aplicable.'],
       ], upd: 'Última actualización: noviembre de 2026', other: ['Política de privacidad', 'privacidad.html'], idx: 'En esta página' },
-    ca: { tag: 'Legal', h: 'Avís legal', title: 'Avís legal · BENAMAR', desc: 'Avís legal de BENAMAR, agència de màrqueting digital amb base a Barcelona.',
+    ca: { tag: 'Legal', h: 'Avís legal', title: 'Avís legal · BENAMAR', desc: 'Avís legal de BENAMAR, agència de màrqueting digital amb base a Barcelona: dades del titular, condicions d’ús del web i responsabilitats.',
       lead: 'En compliment de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE).',
       ficha: 'Dades identificatives', datos: [['Titular', 'BENAMAR'], ['NIF/CIF', '*********'], ['Domicili', 'Barcelona, Espanya'], ['Correu', MAIL], ['Telèfon', TEL]],
       sec: [
@@ -40,7 +40,7 @@ const DOCS = {
         ['Responsabilitat', 'BENAMAR no es fa responsable dels danys que es puguin derivar d’interferències, interrupcions, virus informàtics o desconnexions en el funcionament del Web, ni dels derivats del mal ús que en facin tercers. Tampoc no respon del contingut dels webs externs als quals s’enllaci.'],
         ['Legislació aplicable', 'Aquestes condicions es regeixen per la legislació espanyola. Per a qualsevol controvèrsia derivada de l’accés o l’ús del Web, les parts se sotmeten als jutjats i tribunals que corresponguin segons la normativa aplicable.'],
       ], upd: 'Última actualització: novembre de 2026', other: ['Política de privacitat', 'privacidad.html'], idx: 'En aquesta pàgina' },
-    en: { tag: 'Legal', h: 'Legal notice', title: 'Legal notice · BENAMAR', desc: 'Legal notice of BENAMAR, a digital marketing agency based in Barcelona.',
+    en: { tag: 'Legal', h: 'Legal notice', title: 'Legal notice · BENAMAR', desc: 'Legal notice of BENAMAR, a digital marketing agency based in Barcelona: owner details, terms of use of this website and responsibilities.',
       lead: 'In compliance with Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE).',
       ficha: 'Company details', datos: [['Owner', 'BENAMAR'], ['Tax ID', '*********'], ['Address', 'Barcelona, Spain'], ['Email', MAIL], ['Phone', TEL]],
       sec: [
@@ -50,7 +50,7 @@ const DOCS = {
         ['Liability', 'BENAMAR is not liable for any damage arising from interference, interruptions, computer viruses or disconnections affecting the Website, or from misuse of it by third parties. Nor is it responsible for the content of external websites it links to.'],
         ['Governing law', 'These terms are governed by Spanish law. Any dispute arising from access to or use of the Website shall be submitted to the competent courts under the applicable regulations.'],
       ], upd: 'Last updated: November 2026', other: ['Privacy policy', 'privacidad.html'], idx: 'On this page' },
-    fr: { tag: 'Mentions', h: 'Mentions légales', title: 'Mentions légales · BENAMAR', desc: 'Mentions légales de BENAMAR, agence de marketing digital basée à Barcelone.',
+    fr: { tag: 'Mentions', h: 'Mentions légales', title: 'Mentions légales · BENAMAR', desc: 'Mentions légales de BENAMAR, agence de marketing digital basée à Barcelone : informations sur le titulaire, conditions d’utilisation du site et responsabilités.',
       lead: 'Conformément à la loi espagnole 34/2002 sur les services de la société de l’information et le commerce électronique (LSSI-CE).',
       ficha: 'Informations légales', datos: [['Titulaire', 'BENAMAR'], ['N° fiscal', '*********'], ['Adresse', 'Barcelone, Espagne'], ['E-mail', MAIL], ['Téléphone', TEL]],
       sec: [
@@ -60,7 +60,7 @@ const DOCS = {
         ['Responsabilité', 'BENAMAR décline toute responsabilité pour les dommages pouvant résulter d’interférences, d’interruptions, de virus informatiques ou de déconnexions affectant le Site, ainsi que de toute utilisation abusive par des tiers. BENAMAR ne répond pas non plus du contenu des sites externes vers lesquels il renvoie.'],
         ['Droit applicable', 'Les présentes conditions sont régies par le droit espagnol. Tout litige lié à l’accès au Site ou à son utilisation sera soumis aux juridictions compétentes selon la réglementation applicable.'],
       ], upd: 'Dernière mise à jour : novembre 2026', other: ['Politique de confidentialité', 'privacidad.html'], idx: 'Sur cette page' },
-    ro: { tag: 'Legal', h: 'Mențiuni legale', title: 'Mențiuni legale · BENAMAR', desc: 'Mențiunile legale ale BENAMAR, agenție de marketing digital cu sediul în Barcelona.',
+    ro: { tag: 'Legal', h: 'Mențiuni legale', title: 'Mențiuni legale · BENAMAR', desc: 'Mențiunile legale ale BENAMAR, agenție de marketing digital cu sediul în Barcelona: datele titularului, condițiile de utilizare a site-ului și responsabilitățile.',
       lead: 'În conformitate cu Legea spaniolă 34/2002 privind serviciile societății informaționale și comerțul electronic (LSSI-CE).',
       ficha: 'Date de identificare', datos: [['Titular', 'BENAMAR'], ['Cod fiscal', '*********'], ['Sediu', 'Barcelona, Spania'], ['E-mail', MAIL], ['Telefon', TEL]],
       sec: [
@@ -85,7 +85,7 @@ const DOCS = {
         ['¿Cuáles son sus derechos?', `Puede acceder a sus datos, rectificarlos o suprimirlos, así como solicitar la limitación de su tratamiento, oponerse a él o pedir su portabilidad, escribiendo a ${MAIL}. Si considera que no se han respetado sus derechos, puede reclamar ante la Agencia Española de Protección de Datos (${AEPD}).`],
         ['Cookies', 'Esta web no usa cookies de analítica ni de publicidad. Solo guarda en su navegador el idioma que elija, para mostrarle la web en ese idioma la próxima vez; no sirve para identificarle.'],
       ], upd: 'Última actualización: noviembre de 2026', other: ['Aviso legal', 'aviso-legal.html'], idx: 'En esta página' },
-    ca: { tag: 'Privacitat', h: 'Política de privacitat', title: 'Política de privacitat · BENAMAR', desc: 'Com tracta BENAMAR les dades que ens facilita al seu web: què recollim, per a què, quant temps les guardem i com exercir els seus drets.',
+    ca: { tag: 'Privacitat', h: 'Política de privacitat', title: 'Política de privacitat · BENAMAR', desc: 'Com tracta BENAMAR les dades que ens facilita al seu web: què recollim, per a què, quant temps les guardem i com exercir els seus drets sobre elles.',
       lead: 'Com tractem les dades que ens facilita a través d’aquest web, d’acord amb el Reglament general de protecció de dades (RGPD) i la Llei orgànica 3/2018 (LOPDGDD).',
       ficha: 'Responsable del tractament', datos: [['Responsable', 'BENAMAR'], ['Domicili', 'Barcelona, Espanya'], ['Correu', MAIL], ['Telèfon', TEL]],
       sec: [
@@ -97,7 +97,7 @@ const DOCS = {
         ['Quins són els seus drets?', `Pot accedir a les seves dades, rectificar-les o suprimir-les, així com sol·licitar-ne la limitació del tractament, oposar-s’hi o demanar-ne la portabilitat, escrivint a ${MAIL}. Si considera que no s’han respectat els seus drets, pot reclamar davant l’Agència Espanyola de Protecció de Dades (${AEPD}).`],
         ['Galetes', 'Aquest web no fa servir galetes d’analítica ni de publicitat. Només desa al seu navegador l’idioma que triï, per mostrar-li el web en aquest idioma la propera vegada; no serveix per identificar-lo.'],
       ], upd: 'Última actualització: novembre de 2026', other: ['Avís legal', 'aviso-legal.html'], idx: 'En aquesta pàgina' },
-    en: { tag: 'Privacy', h: 'Privacy policy', title: 'Privacy policy · BENAMAR', desc: 'How BENAMAR handles the data you share on its website: what we collect, why, how long we keep it and how to exercise your rights.',
+    en: { tag: 'Privacy', h: 'Privacy policy', title: 'Privacy policy · BENAMAR', desc: 'How BENAMAR handles the data you share on its website: what we collect, why, how long we keep it and how to exercise your rights over it.',
       lead: 'How we handle the data you share through this website, in line with the General Data Protection Regulation (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).',
       ficha: 'Data controller', datos: [['Controller', 'BENAMAR'], ['Address', 'Barcelona, Spain'], ['Email', MAIL], ['Phone', TEL]],
       sec: [
@@ -109,7 +109,7 @@ const DOCS = {
         ['What are your rights?', `You can access, correct or delete your data, and ask us to restrict or stop processing it or to transfer it, by writing to ${MAIL}. If you believe your rights have not been respected, you can file a complaint with the Spanish Data Protection Agency (${AEPD}).`],
         ['Cookies', 'This website uses no analytics or advertising cookies. It only stores the language you choose in your browser, to show you the site in that language next time; it cannot be used to identify you.'],
       ], upd: 'Last updated: November 2026', other: ['Legal notice', 'aviso-legal.html'], idx: 'On this page' },
-    fr: { tag: 'Confidentialité', h: 'Politique de confidentialité', title: 'Politique de confidentialité · BENAMAR', desc: 'Comment BENAMAR traite les données que vous nous transmettez via son site.',
+    fr: { tag: 'Confidentialité', h: 'Politique de confidentialité', title: 'Politique de confidentialité · BENAMAR', desc: 'Comment BENAMAR traite les données que vous nous transmettez via son site : ce que nous collectons, pour quoi faire, combien de temps nous les gardons et comment exercer vos droits.',
       lead: 'Comment nous traitons les données que vous nous transmettez via ce site, conformément au Règlement général sur la protection des données (RGPD) et à la loi organique espagnole 3/2018 (LOPDGDD).',
       ficha: 'Responsable du traitement', datos: [['Responsable', 'BENAMAR'], ['Adresse', 'Barcelone, Espagne'], ['E-mail', MAIL], ['Téléphone', TEL]],
       sec: [
@@ -121,7 +121,7 @@ const DOCS = {
         ['Quels sont vos droits ?', `Vous pouvez accéder à vos données, les rectifier ou les supprimer, ainsi que demander la limitation de leur traitement, vous y opposer ou demander leur portabilité, en écrivant à ${MAIL}. Si vous estimez que vos droits n’ont pas été respectés, vous pouvez déposer une réclamation auprès de l’Agence espagnole de protection des données (${AEPD}).`],
         ['Cookies', 'Ce site n’utilise aucun cookie d’analyse ni de publicité. Il enregistre seulement dans votre navigateur la langue que vous choisissez, pour vous afficher le site dans cette langue la prochaine fois ; cela ne permet pas de vous identifier.'],
       ], upd: 'Dernière mise à jour : novembre 2026', other: ['Mentions légales', 'aviso-legal.html'], idx: 'Sur cette page' },
-    ro: { tag: 'Confidențialitate', h: 'Politica de confidențialitate', title: 'Politica de confidențialitate · BENAMAR', desc: 'Cum tratează BENAMAR datele transmise prin site: ce colectăm, în ce scop, cât timp le păstrăm și cum vă exercitați drepturile.',
+    ro: { tag: 'Confidențialitate', h: 'Politica de confidențialitate', title: 'Politica de confidențialitate · BENAMAR', desc: 'Cum tratează BENAMAR datele transmise prin site: ce colectăm, în ce scop, cât timp le păstrăm și cum vă puteți exercita drepturile asupra lor.',
       lead: 'Cum tratăm datele pe care ni le transmiteți prin acest site, conform Regulamentului general privind protecția datelor (GDPR) și Legii organice spaniole 3/2018 (LOPDGDD).',
       ficha: 'Operatorul de date', datos: [['Operator', 'BENAMAR'], ['Sediu', 'Barcelona, Spania'], ['E-mail', MAIL], ['Telefon', TEL]],
       sec: [
