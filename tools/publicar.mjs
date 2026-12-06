@@ -206,8 +206,40 @@ function shell(lang, title, desc, url, alts, ld) {
 }
 const card = (a, u) => `          <a class="art-card" href="${a.url.slice(1)}">
             <img src="${a.card || a.img}" alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async">
-            <span class="art-card__t"><span class="art-card__cat">[${esc(a.cat)}]</span><span class="art-card__h">${esc(a.h1)}</span><span class="art-card__p">${esc(a.lead)}</span><span class="art-card__go">${u.leer} →</span></span>
+            <span class="art-card__t"><span class="art-card__cat">[${esc(a.cat)}]</span><span class="art-card__h">${esc(a.h1)}</span><span class="art-card__p">${esc(a.lead)}</span><span class="art-card__go">${u.leer}</span></span>
           </a>`;
+// Cuerpo del artículo con estructura: introducción, índice «En este artículo» y cada sección (h2 y lo que sigue)
+// agrupada en <section class="art__sec" id="sN"> para poder enlazarla y darle su propio ritmo visual.
+const TOC_T = { es: 'En este artículo', en: 'In this article', fr: 'Dans cet article' };
+function etiquetarTablas(html) {
+  return html.replace(/<table>[\s\S]*?<\/table>/g, (tabla) => {
+    const cab = ((tabla.match(/<thead>[\s\S]*?<\/thead>/) || [''])[0].match(/<th[^>]*>[\s\S]*?<\/th>/g) || [])
+      .map((th) => th.replace(/<[^>]+>/g, '').trim());
+    return tabla.replace(/<tr>([\s\S]*?)<\/tr>/g, (fila, dentro) => {
+      let i = 0;
+      return `<tr>${dentro.replace(/<(th|td)([^>]*)>/g, (m, tag, attrs) => {
+        const col = cab[i++] || '';
+        return tag === 'td' && col ? `<td${attrs} data-col="${col}">` : m;
+      })}</tr>`;
+    });
+  });
+}
+function estructurar(body, lang) {
+  body = etiquetarTablas(body);
+  const partes = body.split(/(?=<h2[\s>])/);
+  const intro = partes.shift();
+  if (!partes.length) return body;
+  const titulos = partes.map((p) => p.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1].replace(/<[^>]+>/g, '').trim());
+  const toc = `      <nav class="art__toc" aria-label="${TOC_T[lang]}">
+        <p class="art__toc-t">${TOC_T[lang]}</p>
+        <ol>
+${titulos.map((t, i) => `          <li><a href="#s${i + 1}"><span class="art__toc-n">0${i + 1}</span>${t}</a></li>`).join('\n')}
+        </ol>
+      </nav>
+`;
+  const secs = partes.map((p, i) => `      <section class="art__sec" id="s${i + 1}">\n      ${p.trim()}\n      </section>`).join('\n');
+  return `${intro.trimEnd()}\n${toc}${secs}\n`;
+}
 const ARTSITE = [];
 for (const lang of ['es', 'en', 'fr']) {
   const u = AUI[lang];
@@ -242,7 +274,7 @@ for (const lang of ['es', 'en', 'fr']) {
         </header>
         <figure class="art__fig"><img src="${a.img}"${a.srcset ? ` srcset="${a.srcset}" sizes="(min-width: 1360px) 1240px, 94vw"` : ''} alt="${esc(a.imgAlt)}" width="${a.w}" height="${a.h}" fetchpriority="high" decoding="async">${a.credito ? `<figcaption class="art__cred">${{ es: 'Foto', en: 'Photo', fr: 'Photo' }[lang]}: <a href="${a.credito.foto}" target="_blank" rel="noopener">${esc(a.credito.autor)}</a> / Unsplash</figcaption>` : ''}</figure>
         <div class="art__body">
-${a.body}
+${estructurar(a.body, lang)}
         </div>
         <aside class="art__srv srv--${COLOR[a.srv]}">
           <p class="srv-tag">${u.srvT}</p>
