@@ -449,6 +449,7 @@
         const res = await fetch(form.getAttribute('action') || 'contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const json = await res.json();
         if (!res.ok || !json || !json.success) throw new Error('send');
+        document.dispatchEvent(new CustomEvent('benamar:enviado'));
         const first = val('name').split(/\s+/)[0] || '';
         const fin = $('.paso--fin', form);
         $$('.resumen, .form__end, [data-editar], .paso__h', fin).forEach((n) => { n.hidden = true; });
@@ -887,4 +888,3 @@
   }, true);
   document.addEventListener('benamar:enviado', () => contar('formulario'));
 })();
-
