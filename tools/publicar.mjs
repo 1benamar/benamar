@@ -9,6 +9,8 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { agentes } from './agentes.mjs';
+import { aplicar as paisesPortatil } from './paises-portatil.mjs';
+import { aplicar as lineasPortatil } from './portatil-lineas.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(RAIZ, 'dist');
@@ -322,3 +324,9 @@ for (const f of ['proceso-trabajo.jpg', 'redes-instagram.jpg', 'seo-google.jpg',
   const o = path.join(VIEJA, f), d = path.join(RAIZ, 'assets/img', f);
   if (fs.existsSync(o) && !fs.existsSync(d)) fs.copyFileSync(o, d);
 }
+
+// Añadidos de las páginas de país hechos desde el portátil (rótulo, información del país, título y datos estructurados)
+paisesPortatil(DIST);
+paisesPortatil(RAIZ, true);
+lineasPortatil(DIST);
+lineasPortatil(RAIZ, true);

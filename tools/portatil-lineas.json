@@ -1,0 +1,304 @@
+{
+  "ca/diseno-web-barcelona.html": [
+    [
+      "<title>Disseny web a Barcelona · BENAMAR</title>",
+      "<title>Disseny web a Barcelona amb preu tancat · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Disseny web a Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Disseny web a Barcelona amb preu tancat · BENAMAR\">"
+    ],
+    [
+      "<h1>Disseny web</h1>",
+      "<h1>Disseny web a Barcelona</h1>"
+    ]
+  ],
+  "ca/gestion-redes-sociales-barcelona.html": [
+    [
+      "<title>Gestió de xarxes socials a Barcelona · BENAMAR</title>",
+      "<title>Gestió de xarxes socials a Barcelona sense permanència</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Gestió de xarxes socials a Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Gestió de xarxes socials a Barcelona sense permanència\">"
+    ],
+    [
+      "<h1>Gestió de xarxes socials</h1>",
+      "<h1>Gestió de xarxes socials a Barcelona</h1>"
+    ]
+  ],
+  "ca/landing-pages-barcelona.html": [
+    [
+      "<title>Disseny de landing pages a Barcelona · BENAMAR</title>",
+      "<title>Landing pages a Barcelona amb preu tancat · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Disseny de landing pages a Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Landing pages a Barcelona amb preu tancat · BENAMAR\">"
+    ],
+    [
+      "<h1>Landing pages</h1>",
+      "<h1>Landing pages a Barcelona</h1>"
+    ]
+  ],
+  "ca/privacidad.html": [
+    [
+      "<p>Aquest web no fa servir galetes d’analítica ni de publicitat. Només desa al seu navegador l’idioma que triï, per mostrar-li el web en aquest idioma la propera vegada; no serveix per identificar-lo.</p>",
+      "<p>Aquest web no fa servir galetes d’analítica ni de publicitat. Només desa al seu navegador l’idioma que triï, per mostrar-li el web en aquest idioma la propera vegada; no serveix per identificar-lo. Per saber quines pàgines generen contactes, comptem els clics a WhatsApp, telèfon i correu i els formularis enviats. Anotem el dia, el tipus de contacte, la pàgina, l’idioma, la procedència general de la visita i, si escau, el nom de la campanya. No desem la seva adreça IP en aquest recompte ni cap dada que permeti identificar-lo.</p>"
+    ],
+    [
+      "<p class=\"legal__upd\">Última actualització: novembre de 2026</p>",
+      "<p class=\"legal__upd\">Última actualització: desembre de 2026</p>"
+    ]
+  ],
+  "diseno-web-barcelona.html": [
+    [
+      "<title>Diseño web en Barcelona · BENAMAR</title>",
+      "<title>Diseño web en Barcelona con precio cerrado · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Diseño web en Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Diseño web en Barcelona con precio cerrado · BENAMAR\">"
+    ],
+    [
+      "<h1>Diseño web</h1>",
+      "<h1>Diseño web en Barcelona</h1>"
+    ]
+  ],
+  "en/landing-pages-barcelona.html": [
+    [
+      "<title>Landing Pages in Barcelona · BENAMAR</title>",
+      "<title>Landing Pages in Barcelona at a Fixed Price · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Landing Pages in Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Landing Pages in Barcelona at a Fixed Price · BENAMAR\">"
+    ],
+    [
+      "<h1>Landing pages</h1>",
+      "<h1>Landing pages in Barcelona</h1>"
+    ]
+  ],
+  "en/privacidad.html": [
+    [
+      "<p>This website uses no analytics or advertising cookies. It only stores the language you choose in your browser, to show you the site in that language next time; it cannot be used to identify you.</p>",
+      "<p>This website uses no analytics or advertising cookies. It only stores the language you choose in your browser, to show you the site in that language next time; it cannot be used to identify you. To find out which pages lead to enquiries, we count clicks on WhatsApp, phone and email, and forms sent. We record the day, the type of contact, the page, the language, the general source of the visit and, where applicable, the campaign name. We do not store your IP address in this count or any data that could identify you.</p>"
+    ],
+    [
+      "<p class=\"legal__upd\">Last updated: November 2026</p>",
+      "<p class=\"legal__upd\">Last updated: December 2026</p>"
+    ]
+  ],
+  "en/seo-barcelona.html": [
+    [
+      "<title>SEO Services in Barcelona · BENAMAR</title>",
+      "<title>SEO Services in Barcelona, No Minimum Contract</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"SEO Services in Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"SEO Services in Barcelona, No Minimum Contract\">"
+    ],
+    [
+      "<h1>SEO</h1>",
+      "<h1>SEO in Barcelona</h1>"
+    ]
+  ],
+  "en/social-media-management-barcelona.html": [
+    [
+      "<title>Social Media Management in Barcelona · BENAMAR</title>",
+      "<title>Social Media Management in Barcelona, No Lock-In</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Social Media Management in Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Social Media Management in Barcelona, No Lock-In\">"
+    ],
+    [
+      "<h1>Social media management</h1>",
+      "<h1>Social media management in Barcelona</h1>"
+    ]
+  ],
+  "en/web-design-barcelona.html": [
+    [
+      "<title>Web Design in Barcelona · BENAMAR</title>",
+      "<title>Web Design in Barcelona with Fixed Pricing · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Web Design in Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Web Design in Barcelona with Fixed Pricing · BENAMAR\">"
+    ],
+    [
+      "<h1>Web design</h1>",
+      "<h1>Web design in Barcelona</h1>"
+    ]
+  ],
+  "fr/creation-site-web-barcelone.html": [
+    [
+      "<title>Création de site web à Barcelone · BENAMAR</title>",
+      "<title>Création de site web à Barcelone à prix ferme · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Création de site web à Barcelone · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Création de site web à Barcelone à prix ferme · BENAMAR\">"
+    ],
+    [
+      "<h1>Création de site web</h1>",
+      "<h1>Création de site web à Barcelone</h1>"
+    ]
+  ],
+  "fr/gestion-reseaux-sociaux-barcelone.html": [
+    [
+      "<title>Gestion des réseaux sociaux à Barcelone · BENAMAR</title>",
+      "<title>Gestion des réseaux sociaux à Barcelone sans engagement</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Gestion des réseaux sociaux à Barcelone · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Gestion des réseaux sociaux à Barcelone sans engagement\">"
+    ],
+    [
+      "<h1>Gestion des réseaux sociaux</h1>",
+      "<h1>Gestion des réseaux sociaux à Barcelone</h1>"
+    ]
+  ],
+  "fr/landing-pages-barcelone.html": [
+    [
+      "<title>Landing pages à Barcelone · BENAMAR</title>",
+      "<title>Landing pages à Barcelone à prix ferme · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Landing pages à Barcelone · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Landing pages à Barcelone à prix ferme · BENAMAR\">"
+    ],
+    [
+      "<h1>Landing pages</h1>",
+      "<h1>Landing pages à Barcelone</h1>"
+    ]
+  ],
+  "fr/privacidad.html": [
+    [
+      "<p>Ce site n’utilise aucun cookie d’analyse ni de publicité. Il enregistre seulement dans votre navigateur la langue que vous choisissez, pour vous afficher le site dans cette langue la prochaine fois ; cela ne permet pas de vous identifier.</p>",
+      "<p>Ce site n’utilise aucun cookie d’analyse ni de publicité. Il enregistre seulement dans votre navigateur la langue que vous choisissez, pour vous afficher le site dans cette langue la prochaine fois ; cela ne permet pas de vous identifier. Pour savoir quelles pages génèrent des contacts, nous comptons les clics sur WhatsApp, le téléphone et l’e-mail ainsi que les formulaires envoyés. Nous notons le jour, le type de contact, la page, la langue, la provenance générale de la visite et, le cas échéant, le nom de la campagne. Nous ne conservons dans ce comptage ni votre adresse IP ni aucune donnée permettant de vous identifier.</p>"
+    ],
+    [
+      "<p class=\"legal__upd\">Dernière mise à jour : novembre 2026</p>",
+      "<p class=\"legal__upd\">Dernière mise à jour : décembre 2026</p>"
+    ]
+  ],
+  "fr/referencement-seo-barcelone.html": [
+    [
+      "<title>Référencement SEO à Barcelone · BENAMAR</title>",
+      "<title>Référencement SEO à Barcelone sans engagement · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Référencement SEO à Barcelone · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Référencement SEO à Barcelone sans engagement · BENAMAR\">"
+    ],
+    [
+      "<h1>Référencement SEO</h1>",
+      "<h1>Référencement SEO à Barcelone</h1>"
+    ]
+  ],
+  "gestion-redes-sociales-barcelona.html": [
+    [
+      "<title>Gestión de redes sociales en Barcelona · BENAMAR</title>",
+      "<title>Gestión de redes sociales en Barcelona sin permanencia</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Gestión de redes sociales en Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Gestión de redes sociales en Barcelona sin permanencia\">"
+    ],
+    [
+      "<h1>Gestión de redes sociales</h1>",
+      "<h1>Gestión de redes sociales en Barcelona</h1>"
+    ]
+  ],
+  "landing-pages-barcelona.html": [
+    [
+      "<title>Diseño de landing pages en Barcelona · BENAMAR</title>",
+      "<title>Landing pages en Barcelona con precio cerrado · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Diseño de landing pages en Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Landing pages en Barcelona con precio cerrado · BENAMAR\">"
+    ],
+    [
+      "<h1>Landing pages</h1>",
+      "<h1>Landing pages en Barcelona</h1>"
+    ]
+  ],
+  "privacidad.html": [
+    [
+      "<p>Esta web no usa cookies de analítica ni de publicidad. Solo guarda en su navegador el idioma que elija, para mostrarle la web en ese idioma la próxima vez; no sirve para identificarle.</p>",
+      "<p>Esta web no usa cookies de analítica ni de publicidad. Solo guarda en su navegador el idioma que elija, para mostrarle la web en ese idioma la próxima vez; no sirve para identificarle. Para saber qué páginas generan contactos, contamos los clics en WhatsApp, teléfono y email y los formularios enviados. Anotamos el día, el tipo de contacto, la página, el idioma, la procedencia general de la visita y, en su caso, el nombre de la campaña. No guardamos su dirección IP en este recuento ni ningún dato que permita identificarle.</p>"
+    ],
+    [
+      "<p class=\"legal__upd\">Última actualización: noviembre de 2026</p>",
+      "<p class=\"legal__upd\">Última actualización: diciembre de 2026</p>"
+    ]
+  ],
+  "ro/diseno-web-barcelona.html": [
+    [
+      "<title>Design web în Barcelona · BENAMAR</title>",
+      "<title>Design web în Barcelona la preț fix · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Design web în Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Design web în Barcelona la preț fix · BENAMAR\">"
+    ],
+    [
+      "<h1>Design web</h1>",
+      "<h1>Design web în Barcelona</h1>"
+    ]
+  ],
+  "ro/gestion-redes-sociales-barcelona.html": [
+    [
+      "<title>Gestionarea rețelelor sociale în Barcelona · BENAMAR</title>",
+      "<title>Rețele sociale în Barcelona fără perioadă minimă</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Gestionarea rețelelor sociale în Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Rețele sociale în Barcelona fără perioadă minimă\">"
+    ],
+    [
+      "<h1>Gestionarea rețelelor sociale</h1>",
+      "<h1>Gestionarea rețelelor sociale în Barcelona</h1>"
+    ]
+  ],
+  "ro/landing-pages-barcelona.html": [
+    [
+      "<title>Landing page-uri în Barcelona · BENAMAR</title>",
+      "<title>Landing page-uri în Barcelona la preț fix · BENAMAR</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Landing page-uri în Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Landing page-uri în Barcelona la preț fix · BENAMAR\">"
+    ],
+    [
+      "<h1>Landing page-uri</h1>",
+      "<h1>Landing page-uri în Barcelona</h1>"
+    ]
+  ],
+  "ro/posicionamiento-seo-barcelona.html": [
+    [
+      "<title>Poziționare SEO în Barcelona · BENAMAR</title>",
+      "<title>Poziționare SEO în Barcelona fără perioadă minimă</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Poziționare SEO în Barcelona · BENAMAR\">",
+      "<meta property=\"og:title\" content=\"Poziționare SEO în Barcelona fără perioadă minimă\">"
+    ],
+    [
+      "<h1>Poziționare SEO</h1>",
+      "<h1>Poziționare SEO în Barcelona</h1>"
+    ]
+  ],
+  "ro/privacidad.html": [
+    [
+      "<p>Acest site nu folosește cookie-uri de analiză sau de publicitate. Salvează în browser doar limba pe care o alegeți, pentru a vă arăta site-ul în acea limbă data viitoare; nu poate fi folosită pentru a vă identifica.</p>",
+      "<p>Acest site nu folosește cookie-uri de analiză sau de publicitate. Salvează în browser doar limba pe care o alegeți, pentru a vă arăta site-ul în acea limbă data viitoare; nu poate fi folosită pentru a vă identifica. Pentru a afla ce pagini generează contacte, numărăm clicurile pe WhatsApp, telefon și e-mail, precum și formularele trimise. Notăm ziua, tipul de contact, pagina, limba, proveniența generală a vizitei și, dacă este cazul, numele campaniei. În această numărătoare nu păstrăm adresa dumneavoastră IP și nicio dată care să vă poată identifica.</p>"
+    ],
+    [
+      "<p class=\"legal__upd\">Ultima actualizare: noiembrie 2026</p>",
+      "<p class=\"legal__upd\">Ultima actualizare: decembrie 2026</p>"
+    ]
+  ]
+}
