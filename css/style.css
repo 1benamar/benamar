@@ -1980,6 +1980,8 @@ html.lb-open { overflow: hidden; }
 .marca3d__esq path:nth-of-type(4) { translate: calc(var(--abre, 0) * 2.6px) calc(var(--abre, 0) * 2.6px); }
 @keyframes marcaEntra { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .marca3d { animation: none; } }
+/* El hueco de la [B] viene en el HTML para que el titular no salte; hasta que el JS lo rellena no se ve ni se anima */
+.marca3d:empty { animation: none; opacity: 0; }
 
 /* ═════════ Barra en isla centrada (16-11-2026) ═════════
    En escritorio deja de ocupar todo el ancho: una cápsula café centrada con todo junto
