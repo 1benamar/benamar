@@ -2468,13 +2468,11 @@ html[lang="fr"] .solo-idioma[data-l="fr"], html[lang="ro"] .solo-idioma[data-l="
   .services .svc .svc__more { margin-top: 4px; min-height: 46px; }
   .services__grid, .services .wrap.services__grid { gap: 12px; }
   .services__note { margin-top: var(--s5); font-size: .95rem; }
-  /* Equipo: párrafos largos alineados a la izquierda para leerlos mejor */
-  .team__txt .team__p:not(.team__lead) { text-align: left; }
   /* Método y contacto con algo menos de relleno */
   .steps li { padding: 16px 18px 18px; }
   .channel { padding-block: 14px; }
 }
-@media (max-width: 759px) { .etiqueta .team__recorte { aspect-ratio: 1 / 1; } .team__foto img { scale: 1.3; transform-origin: 40% 85%; } }
+@media (max-width: 759px) { .etiqueta .team__recorte { aspect-ratio: 4 / 5; } .team__foto img { scale: 1.22; transform-origin: 54% 88%; } }
 
 /* WhatsApp con su logotipo real (29-11-2026) y mapa al primer toque en el móvil */
 .channel__ico--wa { overflow: visible; }
