@@ -2985,3 +2985,12 @@ main:has(.srv-hero.srv--umber) .srv-quien { --sc: var(--umber); }
   .art__body tbody td { padding: 10px 16px 12px; border-left: 0 !important; }
   .art__body tbody td::before { content: attr(data-col); display: block; margin-bottom: 4px; font: 500 .7rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma); }
 }
+
+/* Pie en móvil (6-12-2026): el logo no se parte en dos líneas (la regla general de enlaces del pie le quitaba
+   el flex), la marca va centrada con la frase debajo, y el botón de WhatsApp no tapa el enlace de Privacidad. */
+@media (max-width: 759px) {
+  .ftr .ftr__brand { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+  .ftr .ftr__logo { display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; padding-block: 0; min-height: 0; }
+  .ftr .ftr__claim { margin: 0; }
+  .ftr { padding-bottom: calc(var(--s5) + 76px); }
+}
