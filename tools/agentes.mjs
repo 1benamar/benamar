@@ -33,7 +33,7 @@ Sitemap: ${S}/sitemap.xml
 > Agencia de marketing digital con base en Barcelona: diseño web, landing pages, redes sociales y posicionamiento en Google para negocios de España, Marruecos y Rumanía. Precio cerrado antes de empezar, sin permanencia y siempre la misma persona al otro lado.
 
 Equipo: Mario y Sami, los dos socios. Idiomas de trabajo: español, catalán, inglés, francés, árabe y rumano.
-Contacto: contact@benamar.es · WhatsApp y teléfono +34 633 71 24 75 · todos los días de 8:00 a 21:00 (hora de España). Respuesta en menos de 24 horas.
+Contacto: contact@benamar.es · WhatsApp y teléfono +34 613 44 12 39 · todos los días de 8:00 a 21:00 (hora de España). Respuesta en menos de 24 horas.
 
 ## Servicios
 ${servicios.map(([t, u, d]) => l(t, u, d)).join('\n')}
@@ -88,7 +88,7 @@ Detrás de BENAMAR hay una historia, una idea y dos personas: Mario y Sami, soci
 
 ## Contacto
 - Email: contact@benamar.es
-- WhatsApp y teléfono: +34 633 71 24 75
+- WhatsApp y teléfono: +34 613 44 12 39
 - Horario: todos los días, de 8:00 a 21:00 (hora de España). Respondemos en menos de 24 horas.
 - Formulario: ${S}/#contacto
 

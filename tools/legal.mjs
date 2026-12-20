@@ -13,7 +13,7 @@ const foot = src.slice(src.indexOf('  </main>'));
 const toHome = (s) => s.replace(/href="#top"/g, 'href="./"').replace(/href="#(mundos|servicios|metodo|equipo|contacto|opiniones|cifras)"/g, 'href="./#$1"');
 
 const MAIL = '<a href="mailto:contact@benamar.es">contact@benamar.es</a>';
-const TEL = '<a href="tel:+34633712475">+34 633 71 24 75</a>';
+const TEL = '<a href="tel:+34613441239">+34 613 44 12 39</a>';
 const AEPD = '<a href="https://www.aepd.es/" target="_blank" rel="noopener">aepd.es</a>';
 
 // Cada documento: etiqueta, título, entrada, ficha de datos y apartados [título, párrafo] por idioma

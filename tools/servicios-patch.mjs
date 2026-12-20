@@ -37,8 +37,8 @@ export function textos() {
   // SEO (17-11-2026): Search Console muestra que la página sale por «posicionamiento (en) Google Barcelona»,
   // «en buscadores» y «natural»; el título y la entrada usan esas palabras (es lo mismo que ya hacen)
   Object.assign(j.seo.es, {
-    title: 'Posicionamiento en Google en Barcelona — BENAMAR',
-    desc: 'Posicionamiento en Google en Barcelona: SEO técnico, contenido y posicionamiento local para aparecer en los buscadores sin pagar por clic. Informe cada mes.',
+    title: 'Posicionamiento en Google y natural en Barcelona — BENAMAR',
+    desc: 'Posicionamiento natural en Barcelona: SEO técnico, contenido y local para aparecer en Google sin pagar por clic. Informe mensual con objetivos claros.',
     h1: 'Posicionamiento en Google en Barcelona',
     lead: 'El posicionamiento en buscadores, también llamado posicionamiento natural o SEO, es el trabajo de aparecer en Google sin pagar por cada clic. Es la visita más valiosa que existe y también la más lenta de conseguir: se trabaja en tres frentes a la vez y se mide cada mes.',
   });
