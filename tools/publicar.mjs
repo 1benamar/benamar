@@ -17,7 +17,7 @@ const DIST = path.join(RAIZ, 'dist');
 const SITE = 'https://benamar.es';
 const pp = path.posix;
 
-for (const g of ['paises.mjs', 'legal.mjs', 'servicios.mjs']) execFileSync('node', [path.join(RAIZ, 'tools', g)], { stdio: 'ignore' });
+for (const g of ['paises.mjs', 'legal.mjs', 'servicios.mjs', 'equipo-contacto.mjs']) execFileSync('node', [path.join(RAIZ, 'tools', g)], { stdio: 'ignore' });
 fs.rmSync(DIST, { recursive: true, force: true });
 
 const LANGS = ['es', 'ca', 'en', 'fr', 'ro'];
@@ -29,12 +29,13 @@ const D = { ca: ctx.window.I18N_CA, en: ctx.window.I18N_EN, fr: ctx.window.I18N_
 
 // Páginas y sus nombres por idioma (inglés y francés conservan las URL de la web antigua)
 const SLUG = {
+  'contacto.html': { en: 'contact.html', fr: 'contact.html' },
   'diseno-web-barcelona.html': { en: 'web-design-barcelona.html', fr: 'creation-site-web-barcelone.html' },
   'landing-pages-barcelona.html': { en: 'landing-pages-barcelona.html', fr: 'landing-pages-barcelone.html' },
   'gestion-redes-sociales-barcelona.html': { en: 'social-media-management-barcelona.html', fr: 'gestion-reseaux-sociaux-barcelone.html' },
   'posicionamiento-seo-barcelona.html': { en: 'seo-barcelona.html', fr: 'referencement-seo-barcelone.html' },
 };
-const PAGES = ['index.html', 'espana.html', 'marruecos.html', 'rumania.html', 'aviso-legal.html', 'privacidad.html', ...Object.keys(SLUG)];
+const PAGES = ['index.html', 'espana.html', 'marruecos.html', 'rumania.html', 'aviso-legal.html', 'privacidad.html', 'about.html', ...Object.keys(SLUG)];
 const pageUrl = (lang, file) => DIR[lang] + (file === 'index.html' ? '' : ((SLUG[file] || {})[lang] || file));
 
 // ── Utilidades de HTML ──

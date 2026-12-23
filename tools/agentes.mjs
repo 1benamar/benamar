@@ -47,8 +47,8 @@ ${l('Rumanía', '/rumania.html', 'atención en rumano')}
 ${articulos.map(([t, u]) => l(t, u)).join('\n')}
 
 ## Contacto y legal
-${l('Contacto (formulario)', '/#contacto')}
-${l('Quiénes somos', '/#equipo')}
+${l('Contacto (formulario)', '/contacto.html')}
+${l('Quiénes somos', '/about.html')}
 ${l('Aviso legal', '/aviso-legal.html')}
 ${l('Política de privacidad', '/privacidad.html')}
 
@@ -90,7 +90,7 @@ Detrás de BENAMAR hay una historia, una idea y dos personas: Mario y Sami, soci
 - Email: contact@benamar.es
 - WhatsApp y teléfono: +34 613 44 12 39
 - Horario: todos los días, de 8:00 a 21:00 (hora de España). Respondemos en menos de 24 horas.
-- Formulario: ${S}/#contacto
+- Formulario: ${S}/contacto.html
 
 [Aviso legal](${S}/aviso-legal.html) · [Privacidad](${S}/privacidad.html)
 `);
