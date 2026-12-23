@@ -22,7 +22,7 @@ if (SERVICIOS.length !== 4) throw new Error('No encuentro los cuatro servicios e
 // Enlaces internos de la portada: desde la subpágina apuntan a index.html
 const toHome = (s) => s
   .replace(/href="#top"/g, 'href="./"')
-  .replace(/href="#(mundos|servicios|metodo|equipo|contacto)"/g, 'href="./#$1"');
+  .replace(/href="#(mundos|servicios|metodo|equipo|contacto|opiniones)"/g, 'href="./#$1"');
 
 const svc = { dt: 'Servicios', k: 'cf_services', dd: 'Diseño web, landing pages, redes sociales y posicionamiento en Google', dk: 'cf_services_v' };
 const contact = { dt: 'Contacto', k: 'cf_contact', dd: 'WhatsApp y email, todos los días de 8:00 a 21:00 (hora de España)', dk: 'cf_contact_v' };
